@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f7;
+  --surface-elevated: #ffffff;
+  --surface-hover: #eceef1;
+  --border: #e6e8eb;
+  --border-strong: #d3d7dc;
+  --text-primary: #17191c;
+  --text-secondary: #666d76;
+  --text-muted: #848b94;
+  --accent: #e5484d;
+  --accent-solid: #ce2c31;
+  --accent-solid-hover: #b8252a;
+  --accent-subtle: #fdf2f2;
+  --accent-border: #f3c6c7;
+
+  --success: #2a7e51;
+  --success-bg: #eef7f2;
+  --success-border: #c5e3d2;
+
+  --warning: #9a6700;
+  --warning-bg: #fdf6e7;
+  --warning-border: #ecd6a2;
+
+  --danger: #b42318;
+  --danger-bg: #fef2f1;
+  --danger-border: #f3c4c0;
+
+  --info: #305c8a;
+  --info-bg: #f0f5fa;
+  --info-border: #c7d9ec;
+
+  --shadow-overlay: 0 12px 32px rgba(23, 25, 28, 0.12), 0 2px 6px rgba(23, 25, 28, 0.06);
+  --shadow-popover: 0 6px 18px rgba(23, 25, 28, 0.09);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e1012;
+  --surface: #15171a;
+  --surface-elevated: #191c20;
+  --surface-hover: #20242a;
+  --border: #262a30;
+  --border-strong: #363c45;
+  --text-primary: #eceef0;
+  --text-secondary: #9ba1a8;
+  --text-muted: #767d86;
+  --accent: #f2555a;
+  --accent-solid: #ce2c31;
+  --accent-solid-hover: #e03a3f;
+  --accent-subtle: #271516;
+  --accent-border: #5a2326;
+
+  --success: #5bbf86;
+  --success-bg: #122119;
+  --success-border: #234733;
+
+  --warning: #e0a63b;
+  --warning-bg: #241c0d;
+  --warning-border: #4d3914;
+
+  --danger: #f06e65;
+  --danger-bg: #271413;
+  --danger-border: #5a2623;
+
+  --info: #78ace0;
+  --info-bg: #131e2b;
+  --info-border: #27405c;
+
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.42);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-shadow {
+  box-shadow: var(--shadow-overlay);
+}
+
+.popover-shadow {
+  box-shadow: var(--shadow-popover);
+}
+
+/* Leaflet theme harmony */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface);
+  z-index: 1;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.75) brightness(0.9);
+}
+
+.dark .leaflet-control-attribution,
+.dark .leaflet-control-zoom a {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

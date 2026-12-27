@@ -1,0 +1,6 @@
+{
+  "name": "Tomato Live",
+  "description": "Operations console for food order dispatch, rider offers, live SSE delivery tracking, and API health monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
